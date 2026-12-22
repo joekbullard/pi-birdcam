@@ -64,7 +64,7 @@ journalctl -fu birdcam -u birdcam-encoder
 
 | key | default | |
 |---|---|---|
-| `privacy` | `unlisted` | `public`, `unlisted` or `private` |
+| `privacy` | `public` | `public`, `unlisted` or `private` |
 | `title` | `Bird box live %d %b %Y %H:%M` | `os.date` format, Pi local time |
 | `description` | `Live from the bird box.` | |
 | `chunk_hours` | `11.9` | keep below 12 |

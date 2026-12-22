@@ -14,7 +14,7 @@
    :title "Bird box live %d %b %Y %H:%M"
    :description "Live from the bird box."
    ;; public | unlisted | private
-   :privacy "unlisted"
+   :privacy "public"
    ;; YouTube only archives streams up to 12 hours, so stay just under
    :chunk-hours 11.9
    ;; title of the reusable YouTube stream (stream key) this camera uses
