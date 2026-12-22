@@ -1,0 +1,16 @@
+[Unit]
+Description=Bird box YouTube broadcast scheduler
+Wants=network-online.target time-sync.target
+After=network-online.target time-sync.target
+
+[Service]
+User=birdcam
+ExecStart=/usr/bin/lua5.4 /opt/birdcam/birdcam.lua run
+Environment=BIRDCAM_CONFIG=/etc/birdcam/config.json
+StateDirectory=birdcam
+StateDirectoryMode=0700
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

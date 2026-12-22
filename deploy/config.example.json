@@ -1,0 +1,10 @@
+{
+  "client_secret_file": "/etc/birdcam/client-secret.json",
+  "state_dir": "/var/lib/birdcam",
+  "title": "Bird box live %d %b %Y %H:%M",
+  "description": "Live from the bird box.",
+  "privacy": "unlisted",
+  "chunk_hours": 11.9,
+  "stream_title": "birdcam",
+  "poll_seconds": 60
+}

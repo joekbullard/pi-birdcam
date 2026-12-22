@@ -1,0 +1,16 @@
+[Unit]
+Description=Bird box camera encoder (rpicam-vid -> ffmpeg -> YouTube)
+Wants=network-online.target
+After=network-online.target birdcam.service
+
+[Service]
+User=birdcam
+SupplementaryGroups=video
+ExecStart=/opt/birdcam/birdcam-encoder.sh
+StateDirectory=birdcam
+StateDirectoryMode=0700
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
