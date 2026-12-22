@@ -75,7 +75,9 @@ journalctl -fu birdcam -u birdcam-encoder
 
 Resolution, frame rate and bitrate for the encoder are set with
 `BIRDCAM_WIDTH/HEIGHT/FPS/BITRATE` in `birdcam-encoder.service`
-(defaults are 1280×720, 25 fps, 2.5 Mb/s).
+(defaults are 1920×1080, 25 fps, 4.5 Mb/s; the upload link has to sustain
+that bitrate). 1080p is the Pi's hardware encoder limit. On a Pi Zero 2 W memory
+is the tight resource at 1080p; if it swaps heavily, use 1536×864.
 
 ## IR light
 

@@ -5,10 +5,13 @@
 set -eu
 
 URL_FILE=${BIRDCAM_RTMP_URL_FILE:-/var/lib/birdcam/rtmp-url}
-WIDTH=${BIRDCAM_WIDTH:-1280}
-HEIGHT=${BIRDCAM_HEIGHT:-720}
+# 1080p is the hardware encoder's limit. The camera's 2304x1296 mode keeps the
+# full wide field of view and the ISP scales it down. 1536x864 (the camera's
+# own binned mode, no scaling) uses less memory if 1080p is too much.
+WIDTH=${BIRDCAM_WIDTH:-1920}
+HEIGHT=${BIRDCAM_HEIGHT:-1080}
 FPS=${BIRDCAM_FPS:-25}
-BITRATE=${BIRDCAM_BITRATE:-2500000}
+BITRATE=${BIRDCAM_BITRATE:-4500000}
 
 # The scheduler writes the ingest URL once it has found/created the stream.
 while [ ! -s "$URL_FILE" ]; do
