@@ -60,6 +60,18 @@ journalctl -fu birdcam -u birdcam-encoder
 
 `birdcam.lua status` shows the stream and the current broadcasts.
 
+## Update (from the laptop)
+
+```sh
+./deploy.sh              # or ./deploy.sh <ssh-host>; default pi-zero-vpn
+```
+
+Builds, runs the offline tests, and installs only the files that changed into
+`/opt/birdcam` and the systemd units. Config, client secret and token are left
+alone. The scheduler restarts if it changed, which is safe: it picks up the
+live broadcast. The encoder restarts only if its script or unit changed,
+since that drops the video for a few seconds.
+
 ## Config (`/etc/birdcam/config.json`)
 
 | key | default | |
