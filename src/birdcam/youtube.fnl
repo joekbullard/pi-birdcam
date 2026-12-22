@@ -76,7 +76,9 @@
                           :enableAutoStart false
                           :enableAutoStop false
                           :enableDvr true
-                          :enableEmbed true
+                          ;; enableEmbed is left to the channel default:
+                          ;; channels that can't embed live streams get
+                          ;; 400 invalidEmbedSetting if it's set to true
                           :recordFromStart true
                           :latencyPreference :normal
                           ;; no "testing" stage: ready -> live directly
