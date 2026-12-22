@@ -17,15 +17,19 @@ done
 URL=$(cat "$URL_FILE")
 
 # --intra: keyframe every 2 s (YouTube wants <= 4 s).
-# --awb/--denoise: sensible for a NoIR sensor under IR; tweak to taste.
+# --denoise: sensible for a NoIR sensor under IR; tweak to taste. Colour
+# balance comes from the NoIR tuning file, which libcamera picks itself.
 rpicam-vid -t 0 -n --flush \
   --width "$WIDTH" --height "$HEIGHT" --framerate "$FPS" \
   --codec h264 --profile high --level 4.1 --inline \
   --intra $((FPS * 2)) --bitrate "$BITRATE" \
-  --awb greyworld --denoise cdn_fast \
+  --denoise cdn_fast \
   -o - |
+# Raw H.264 from rpicam-vid carries no timestamps; stamp it with the wall
+# clock or RTMP servers get unusable packets and drop the connection.
 ffmpeg -hide_banner -loglevel warning -nostdin \
   -f lavfi -i anullsrc=channel_layout=mono:sample_rate=44100 \
-  -thread_queue_size 1024 -f h264 -framerate "$FPS" -i - \
+  -thread_queue_size 1024 -use_wallclock_as_timestamps 1 \
+  -f h264 -framerate "$FPS" -i - \
   -map 1:v -map 0:a -c:v copy -c:a aac -b:a 32k \
   -f flv "$URL"
