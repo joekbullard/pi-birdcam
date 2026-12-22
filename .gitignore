@@ -1,0 +1,12 @@
+# deps.fnl fetched dependencies
+/.deps/
+
+# direnv
+/.direnv/
+
+# build output (./build.sh)
+/build/
+
+# OAuth client and tokens
+client-secret.json
+token.json
