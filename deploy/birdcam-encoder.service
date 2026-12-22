@@ -6,7 +6,13 @@ After=network-online.target birdcam.service
 [Service]
 User=birdcam
 SupplementaryGroups=video
+# IR light on only while the encoder runs. "+" runs as root (sysfs PWM);
+# "-" means a missing or broken light doesn't stop the camera.
+Environment=BIRDCAM_IR_DUTY=30
+Environment=BIRDCAM_IR_PERIOD=40000
+ExecStartPre=-+/opt/birdcam/ir-light.sh on
 ExecStart=/opt/birdcam/birdcam-encoder.sh
+ExecStopPost=-+/opt/birdcam/ir-light.sh off
 StateDirectory=birdcam
 StateDirectoryMode=0700
 Restart=always

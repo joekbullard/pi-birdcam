@@ -76,3 +76,30 @@ journalctl -fu birdcam -u birdcam-encoder
 Resolution, frame rate and bitrate for the encoder are set with
 `BIRDCAM_WIDTH/HEIGHT/FPS/BITRATE` in `birdcam-encoder.service`
 (defaults are 1280×720, 25 fps, 2.5 Mb/s).
+
+## IR light
+
+A LisiParoi IR ring (12 × 940 nm LEDs, 5 V, up to 600 mA) is dimmed with
+hardware PWM on GPIO18. It switches from 3.3 V logic, so the control pin
+connects straight to the Pi:
+
+| LisiParoi | Pi |
+|---|---|
+| 5V | pin 2 or 4 |
+| GND | pin 6 |
+| control | pin 12 (GPIO18) |
+
+Enable the PWM overlay once, then reboot:
+
+```sh
+echo 'dtoverlay=pwm,pin=18,func=2' | sudo tee -a /boot/firmware/config.txt
+```
+
+`birdcam-encoder.service` turns the light on (`ir-light.sh on`) before the
+encoder starts and off when it stops. Set `BIRDCAM_IR_DUTY` (brightness, 0–100 %,
+default 30) and `BIRDCAM_IR_PERIOD` (ns, default 40000 = 25 kHz) in the unit.
+A high frequency avoids banding from the camera's rolling shutter. If the
+brightness doesn't change smoothly with duty, the board's driver can't keep up:
+try a longer period (200000–1000000 ns). To test by hand:
+`sudo /opt/birdcam/ir-light.sh on 50`, then `... off`. If the light fails,
+the encoder still starts.
